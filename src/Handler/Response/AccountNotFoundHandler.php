@@ -9,16 +9,12 @@
 
 namespace RetailCrm\Api\Handler\Response;
 
-use Psr\Http\Message\ResponseInterface;
-use RetailCrm\Api\Enum\RequestMethod;
 use RetailCrm\Api\Event\FailureRequestEvent;
-use RetailCrm\Api\Exception\Api\AccountDoesNotExistException;
-use RetailCrm\Api\Exception\ApiException;
 use RetailCrm\Api\Model\Response\ErrorResponse;
 use RetailCrm\Api\Model\ResponseData;
 
 /**
- * Class AccountNotFoundHandler
+ * Handles HTML method errors. Missing accounts return JSON handled by ErrorResponseHandler.
  *
  * @category AccountNotFoundHandler
  * @package  RetailCrm\Api\Handler\Response
@@ -30,50 +26,41 @@ class AccountNotFoundHandler extends AbstractResponseHandler
      */
     protected function handleResponse(ResponseData $responseData)
     {
+        $response = $responseData->response;
         if (
-            405 === $responseData->response->getStatusCode() &&
-            static::isContentType($responseData->response, 'text/html') &&
-            RequestMethod::GET !== strtoupper($responseData->request->getMethod())
+            405 !== $response->getStatusCode() ||
+            false === stripos($response->getHeaderLine('Content-Type'), 'text/html')
         ) {
-            $errorResponse = new ErrorResponse();
-            $errorResponse->errorMsg = 'Account does not exist.';
-            $errorResponse->errors = [];
-
-            $event = new FailureRequestEvent(
-                $responseData->baseUrl,
-                $responseData->request,
-                $responseData->response,
-                new AccountDoesNotExistException($errorResponse, $responseData->response->getStatusCode())
-            );
-
-            $this->dispatch($event);
-
-            if (!$event->shouldSuppressThrow()) {
-                throw $event->getException();
-            }
+            return $this->next($responseData);
         }
 
-        return $this->next($responseData);
-    }
+        $error = new ErrorResponse();
+        $error->errorMsg = 'Method Not Allowed';
+        $event = new FailureRequestEvent(
+            $responseData->baseUrl,
+            $responseData->request,
+            $response,
+            $this->apiExceptionFactory->createException($error, $response->getStatusCode())
+        );
+        $this->dispatch($event);
 
-    /**
-     * Returns true if response contains provided content type.
-     *
-     * @param \Psr\Http\Message\ResponseInterface $response
-     * @param string                              $mime
-     *
-     * @return bool
-     */
-    private static function isContentType(ResponseInterface $response, string $mime): bool
-    {
-        $contentTypeHeader = $response->getHeader('Content-Type');
-
-        foreach ($contentTypeHeader as $contentType) {
-            if (false !== stripos($contentType, $mime)) {
-                return true;
-            }
+        if (!$event->shouldSuppressThrow()) {
+            throw $event->getException();
         }
 
-        return false;
+        // A suppressed HTML error cannot go through the JSON response pipeline.
+        $payload = ['success' => false, 'errorMsg' => $error->errorMsg];
+        if ($responseData->custom) {
+            $responseData->responseArray = $payload;
+            return;
+        }
+
+        /** @var \RetailCrm\Api\Interfaces\ResponseInterface $model */
+        $model = $this->serializer->deserialize(
+            json_encode($payload, JSON_THROW_ON_ERROR),
+            $responseData->type,
+            'json'
+        );
+        $responseData->responseModel = $model;
     }
 }

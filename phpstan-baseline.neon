@@ -298,11 +298,6 @@ parameters:
 			path: src/Handler/Response/AbstractResponseHandler.php
 
 		-
-			message: "#^Unsafe call to private method RetailCrm\\\\Api\\\\Handler\\\\Response\\\\AccountNotFoundHandler\\:\\:isContentType\\(\\) through static\\:\\:\\.$#"
-			count: 1
-			path: src/Handler/Response/AccountNotFoundHandler.php
-
-		-
 			message: "#^Unsafe call to private method RetailCrm\\\\Api\\\\Handler\\\\Response\\\\FilesDownloadResponseHandler\\:\\:fileNameFromDisposition\\(\\) through static\\:\\:\\.$#"
 			count: 1
 			path: src/Handler/Response/FilesDownloadResponseHandler.php

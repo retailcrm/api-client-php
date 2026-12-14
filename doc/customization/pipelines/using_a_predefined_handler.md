@@ -19,7 +19,7 @@ Those are handlers that are present in the client and can be used for request pr
 Request handlers are using `RetailCrm\Api\Model\RequestData` DTO to share state between handlers.
 
 Those are handlers that can be used for response processing:
-* `AccountNotFoundHandler` - detects when RetailCRM with specified API URL is not exist and throws specified exception.
+* `AccountNotFoundHandler` - converts HTML 405 responses to `ApiErrorException`. Missing accounts are identified by `ErrorResponseHandler` from the JSON error message.
 * `CallbackResponseHandler` - processes a response using provided callback.
 * `ErrorResponseHandler` - detects an error response, throws correct exception.
 * `FilesDownloadResponseHandler` - handles `/api/v5/files/download` response.
