@@ -213,9 +213,10 @@ class KnowledgeBaseTest extends AbstractApiResourceGroupTestCase
         $request->document->availableForCopilot = false;
         $request->by = 'id';
         $mock = self::createApiMockBuilder('knowledge-base/documents/7/edit');
-        $mock->matchMethod('POST')->matchJsonFormField('document', [
-            'content' => '', 'sectionId' => 0, 'availableForCopilot' => false,
-        ])->matchFormData(['by' => 'id'])->reply(200)->withBody('{"success":true,"id":7}');
+        $mock->matchMethod('POST')->matchExactFormData([
+            'by' => 'id',
+            'document' => '{"content":"","sectionId":0,"availableForCopilot":false}',
+        ])->reply(200)->withBody('{"success":true,"id":7}');
         $client = TestClientFactory::createClient($mock->getClient());
         self::assertSame(7, $client->knowledgeBase->documentsEdit(7, $request)->id);
     }
@@ -259,8 +260,10 @@ class KnowledgeBaseTest extends AbstractApiResourceGroupTestCase
         $request->by = 'id';
         $request->document = ['externalId' => null];
         $mock = self::createApiMockBuilder('knowledge-base/documents/7/edit');
-        $mock->matchMethod('POST')->matchJsonFormField('document', ['externalId' => null])
-            ->matchFormData(['by' => 'id'])->reply(200)->withBody('{"success":true,"id":7}');
+        $mock->matchMethod('POST')->matchExactFormData([
+            'by' => 'id',
+            'document' => '{"externalId":null}',
+        ])->reply(200)->withBody('{"success":true,"id":7}');
         $client = TestClientFactory::createClient($mock->getClient());
         self::assertSame(7, $client->knowledgeBase->documentsEdit(7, $request)->id);
     }
