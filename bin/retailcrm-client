@@ -31,9 +31,10 @@ if (!class_exists('Symfony\Component\Console\Application')) {
 }
 
 $application = new Application();
-$commands    = new PhpFilesIterator(implode(DIRECTORY_SEPARATOR, [dirname(__DIR__), 'src', 'Command']));
+$commands    = [];
+$files       = new PhpFilesIterator(implode(DIRECTORY_SEPARATOR, [dirname(__DIR__), 'src', 'Command']));
 
-foreach ($commands as $command) {
+foreach ($files as $command) {
     if (!array_key_exists('fqn', $command)) {
         continue;
     }
@@ -41,9 +42,10 @@ foreach ($commands as $command) {
     $commandFqn = $command['fqn'];
 
     if (class_exists($commandFqn) && !(new ReflectionClass($commandFqn))->isAbstract()) {
-        $application->add(new $commandFqn());
+        $commands[] = new $commandFqn();
     }
 }
 
+$application->addCommands($commands);
 $application->setName('RetailCRM API Client Management Tool');
 $application->run();
