@@ -19,6 +19,7 @@ The general principles of the Client design are:
 The resource groups list into which client is separated:
 
 * `api`
+* [`booking`](usage/booking.md)
 * `costs`
 * `customFields`
 * `customers`
