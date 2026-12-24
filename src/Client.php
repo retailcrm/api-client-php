@@ -17,6 +17,7 @@ use RetailCrm\Api\Component\Utils;
 use RetailCrm\Api\Interfaces\RequestTransformerInterface;
 use RetailCrm\Api\Interfaces\ResponseTransformerInterface;
 use RetailCrm\Api\ResourceGroup\Api;
+use RetailCrm\Api\ResourceGroup\Booking;
 use RetailCrm\Api\ResourceGroup\Costs;
 use RetailCrm\Api\ResourceGroup\KnowledgeBase;
 use RetailCrm\Api\ResourceGroup\CustomerInteraction;
@@ -62,6 +63,9 @@ class Client
 {
     /** @var \RetailCrm\Api\ResourceGroup\Api */
     public $api;
+
+    /** @var \RetailCrm\Api\ResourceGroup\Booking */
+    public $booking;
 
     /** @var \RetailCrm\Api\ResourceGroup\Costs */
     public $costs;
@@ -172,6 +176,14 @@ class Client
         $this->streamFactory = $streamFactory;
 
         $this->api = new Api(
+            $url,
+            $httpClient,
+            $requestTransformer,
+            $responseTransformer,
+            $eventDispatcher,
+            $logger
+        );
+        $this->booking = new Booking(
             $url,
             $httpClient,
             $requestTransformer,

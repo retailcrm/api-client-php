@@ -26,4 +26,12 @@ class HistoryApiKey
      * @JMS\SerializedName("current")
      */
     public $current;
+
+    /**
+     * @var int
+     *
+     * @JMS\Type("int")
+     * @JMS\SerializedName("id")
+     */
+    public $id;
 }
