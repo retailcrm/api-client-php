@@ -55,6 +55,15 @@ class KnowledgeBaseDocumentFilter
      * @var bool
      *
      * @Form\Type("bool")
+     * @Form\SerializedName("availableForAi")
+     */
+    public $availableForAi;
+
+    /**
+     * @deprecated Please use $availableForAi instead.
+     * @var bool
+     *
+     * @Form\Type("bool")
      * @Form\SerializedName("availableForCopilot")
      */
     public $availableForCopilot;

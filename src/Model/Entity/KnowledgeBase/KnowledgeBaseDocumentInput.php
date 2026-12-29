@@ -47,6 +47,15 @@ class KnowledgeBaseDocumentInput
      * @var bool
      *
      * @JMS\Type("bool")
+     * @JMS\SerializedName("availableForAi")
+     */
+    public $availableForAi;
+
+    /**
+     * @deprecated Please use $availableForAi instead.
+     * @var bool
+     *
+     * @JMS\Type("bool")
      * @JMS\SerializedName("availableForCopilot")
      */
     public $availableForCopilot;

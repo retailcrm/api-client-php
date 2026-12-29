@@ -53,17 +53,17 @@ class KnowledgeBaseTest extends AbstractApiResourceGroupTestCase
         $request->filter->sectionId = 1;
         $request->filter->directOnly = true;
         $request->filter->hasFile = false;
-        $request->filter->availableForCopilot = false;
+        $request->filter->availableForAi = false;
         $request->filter->search = 'Shipping';
         $json = '{"success":true,"pagination":{"nextCursor":"next+/="},'
             . '"documents":[{"id":7,"sectionId":1,"title":"Shipping","content":"# Shipping",'
-            . '"externalId":"doc-7","availableForCopilot":false,"contentHash":"abc",'
+            . '"externalId":"doc-7","availableForAi":false,"contentHash":"abc",'
             . '"createdAt":"2026-10-26 10:00:00","updatedAt":"2026-10-26 11:00:00"}]}';
         $mock = self::createApiMockBuilder('knowledge-base/documents');
         $mock->matchMethod('GET')->matchQuery([
             'limit' => '20', 'cursor' => 'opaque+/=',
             'filter' => ['ids' => ['7', '8'], 'externalIds' => ['doc-7'], 'sectionId' => '1',
-                'directOnly' => '1', 'availableForCopilot' => '0', 'hasFile' => '0', 'search' => 'Shipping'],
+                'directOnly' => '1', 'availableForAi' => '0', 'hasFile' => '0', 'search' => 'Shipping'],
         ])->reply(200)->withBody($json);
         $client = TestClientFactory::createClient($mock->getClient());
         self::assertModelEqualsToResponse($json, $client->knowledgeBase->documents($request));
@@ -96,7 +96,8 @@ class KnowledgeBaseTest extends AbstractApiResourceGroupTestCase
     public function testGetDocumentById(): void
     {
         $request = new KnowledgeBaseDocumentByRequest('id');
-        $json = '{"success":true,"document":{"id":7,"title":"Shipping","availableForCopilot":false,'
+        $json = '{"success":true,"document":{"id":7,"title":"Shipping","availableForAi":false,'
+            . '"availableForCopilot":false,'
             . '"file":{"id":9,"name":"manual.txt","type":"text/plain","size":12,"url":"https://example.com/file"}}}';
         $mock = self::createApiMockBuilder('knowledge-base/documents/7');
         $mock->matchMethod('GET')->matchQuery(['by' => 'id'])->reply(200)->withBody($json);
@@ -194,11 +195,11 @@ class KnowledgeBaseTest extends AbstractApiResourceGroupTestCase
         $request->document->title = 'Shipping';
         $request->document->content = '';
         $request->document->sectionId = 0;
-        $request->document->availableForCopilot = false;
+        $request->document->availableForAi = false;
         $request->document->externalId = 'doc-7';
         $mock = self::createApiMockBuilder('knowledge-base/documents/create');
         $mock->matchMethod('POST')->matchJsonFormField('document', [
-            'title' => 'Shipping', 'content' => '', 'sectionId' => 0, 'availableForCopilot' => false, 'externalId' => 'doc-7',
+            'title' => 'Shipping', 'content' => '', 'sectionId' => 0, 'availableForAi' => false, 'externalId' => 'doc-7',
         ])->reply(201)->withBody('{"success":true,"id":7}');
         $client = TestClientFactory::createClient($mock->getClient());
         self::assertSame(7, $client->knowledgeBase->documentsCreate($request)->id);
@@ -210,12 +211,12 @@ class KnowledgeBaseTest extends AbstractApiResourceGroupTestCase
         $request->document = new KnowledgeBaseDocumentInput();
         $request->document->content = '';
         $request->document->sectionId = 0;
-        $request->document->availableForCopilot = false;
+        $request->document->availableForAi = false;
         $request->by = 'id';
         $mock = self::createApiMockBuilder('knowledge-base/documents/7/edit');
         $mock->matchMethod('POST')->matchExactFormData([
             'by' => 'id',
-            'document' => '{"content":"","sectionId":0,"availableForCopilot":false}',
+            'document' => '{"content":"","sectionId":0,"availableForAi":false}',
         ])->reply(200)->withBody('{"success":true,"id":7}');
         $client = TestClientFactory::createClient($mock->getClient());
         self::assertSame(7, $client->knowledgeBase->documentsEdit(7, $request)->id);
