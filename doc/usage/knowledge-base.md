@@ -19,7 +19,7 @@ $request->document = new KnowledgeBaseDocumentInput();
 $request->document->title = 'Shipping';
 $request->document->content = '# Shipping options';
 $request->document->externalId = 'shipping';
-$request->document->availableForCopilot = true;
+$request->document->availableForAi = true;
 $id = $client->knowledgeBase->documentsCreate($request)->id;
 
 $document = $client->knowledgeBase->documentsGet($id, new KnowledgeBaseDocumentByRequest('id'))->document;
@@ -29,7 +29,7 @@ $document = $client->knowledgeBase->documentsGet('shipping')->document;
 $edit = new KnowledgeBaseDocumentsEditRequest();
 $edit->by = 'id';
 $edit->document = new KnowledgeBaseDocumentInput();
-$edit->document->availableForCopilot = false;
+$edit->document->availableForAi = false;
 $client->knowledgeBase->documentsEdit($id, $edit);
 ```
 
@@ -47,8 +47,9 @@ $client->knowledgeBase->documentsEdit($id, $edit);
 
 Sections are returned without pagination. Documents use `cursor`, `limit` and a
 `KnowledgeBaseDocumentFilter`: `ids`, `externalIds`, `sectionId`, `directOnly`,
-`availableForCopilot`, `hasFile`, `search`. A section filter includes subsections unless `directOnly` is true.
+`availableForAi`, `hasFile`, `search`. A section filter includes subsections unless `directOnly` is true.
 With `directOnly = true` and no section, only root documents are selected.
+The `availableForCopilot` field and filter are deprecated: use `availableForAi`.
 
 Pass `$response->pagination->nextCursor` as `$request->cursor` for the next batch;
 an empty cursor ends the list.
