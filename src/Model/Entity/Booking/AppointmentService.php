@@ -28,12 +28,20 @@ class AppointmentService
     public $id;
 
     /**
-     * @var int
+     * @var int|null
      *
      * @JMS\Type("int")
      * @JMS\SerializedName("offerId")
      */
     public $offerId;
+
+    /**
+     * @var string
+     *
+     * @JMS\Type("string")
+     * @JMS\SerializedName("name")
+     */
+    public $name;
 
     /**
      * @var float
