@@ -53,6 +53,9 @@ from the start time and service durations. To keep a custom duration, set `endAt
 When you switch professionals, the CRM applies the new professional's prices. To keep custom prices,
 send the full `services` list with `offerId` and `price` for each item. This list replaces all services and cannot be empty.
 
+Each appointment service has a `name`. When an offer is deleted from the catalog, its service stays in the appointment
+without `offerId` and is kept when you send a new `services` list.
+
 The client omits null properties of `AppointmentInput`. To clear a comment, set `comment` to `''`
 or send `null` in an array. In arrays, pass dates as `Y-m-d H:i:s` strings instead of `\DateTime` objects.
 

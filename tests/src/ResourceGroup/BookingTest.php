@@ -182,7 +182,8 @@ class BookingTest extends AbstractApiResourceGroupTestCase
             . '"customer":{"id":5,"externalId":"client-5","site":"shop","type":"customer"},"specialistId":3,'
             . '"site":"shop","currency":"USD","status":"confirmed","startAt":"2026-05-02 10:00:00",'
             . '"endAt":"2026-05-02 10:30:00","duration":30,"comment":"First visit","totalSum":19.5,'
-            . '"services":[{"id":7,"offerId":20,"price":19.5,"duration":30}],"createdAt":"2026-05-01 10:00:00",'
+            . '"services":[{"id":7,"offerId":20,"name":"Haircut","price":19.5,"duration":30},'
+            . '{"id":8,"name":"Styling","price":0,"duration":15}],"createdAt":"2026-05-01 10:00:00",'
             . '"order":{"id":9,"number":"001","externalId":"order-9","site":"shop"}}]}';
         $mock = self::createApiMockBuilder('booking/appointments');
         $mock->matchMethod('GET')->matchQuery([
@@ -235,7 +236,7 @@ class BookingTest extends AbstractApiResourceGroupTestCase
             . '"pagination":{"currentPage":1,"limit":100,"totalPageCount":1,"totalCount":2},"history":['
             . '{"id":51,"createdAt":"2026-05-01 12:00:00","source":"api","apiKey":{"id":1,"current":true},'
             . '"appointment":{"id":42,"externalId":"slot-1"},"field":"service","newValue":{"offerId":20},'
-            . '"service":{"id":7,"offerId":20,"price":19.5,"duration":30}},'
+            . '"service":{"id":7,"offerId":20,"name":"Haircut","price":19.5,"duration":30}},'
             . '{"id":52,"appointment":{"id":42},"field":"status","oldValue":{"code":"new"},'
             . '"deleted":true,"user":{"id":8}}]}';
         $mock = self::createApiMockBuilder('booking/appointments/history');
